@@ -1,5 +1,7 @@
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { processFeed } from "./processor.ts";
+
+const OUTPUT_DIR = "output";
 
 const path = process.argv[2];
 if (!path) {
@@ -15,9 +17,17 @@ if (!Array.isArray(rawEvents)) {
 
 const { state, review } = processFeed(rawEvents);
 
-// TODO (step 6): write these to output/ instead of printing them.
-for (const email of Object.values(state.emails_generated)) {
-  console.log(`--- ${email.scheduled_time} (${email.notification_type}) to ${email.customer_id}`);
-  console.log(`${email.content.subject}\n\n${email.content.body}\n`);
+const emails = state.emails_generated;
+saveJson("emails.json", emails);
+saveJson("review.json", review);
+console.log(`${Object.keys(emails).length} emails, ${review.length} for review. Saved to ${OUTPUT_DIR}/`);
+
+/**
+ * Saves data as readable JSON in the output folder, replacing the last run's file.
+ *
+ * Example: saveJson("review.json", []) -> output/review.json containing []
+ */
+function saveJson(fileName: string, data: unknown): void {
+  mkdirSync(OUTPUT_DIR, { recursive: true });
+  writeFileSync(`${OUTPUT_DIR}/${fileName}`, JSON.stringify(data, null, 2) + "\n");
 }
-console.log(`${Object.keys(state.emails_generated).length} emails, ${review.length} for review`);

@@ -1,0 +1,197 @@
+{
+  "ord_2001:box_received": {
+    "customer_id": "cus_88",
+    "order_id": "ord_2001",
+    "notification_type": "immediate",
+    "scheduled_time": "2026-11-30T16:45:00Z",
+    "status": "sent",
+    "content": {
+      "subject": "Your box has arrived (order 2001)",
+      "body": "Your box of memories is here with us.\n\nNext, we'll count everything inside and email you the list."
+    }
+  },
+  "ord_2001:items_counted": {
+    "customer_id": "cus_88",
+    "order_id": "ord_2001",
+    "notification_type": "immediate",
+    "scheduled_time": "2026-11-30T21:10:00Z",
+    "status": "sent",
+    "content": {
+      "subject": "We've counted what's in your box (order 2001)",
+      "body": "Your box is with us, and we counted 8 VHS tapes and 2 MiniDV tapes.\n\nIf that doesn't match what you sent, reply to this email and we'll look into it.\n\nWe'll send an evening update on days when we finish some of your items. A quiet day just means there's nothing new to share yet."
+    }
+  },
+  "ord_1042:items_counted": {
+    "customer_id": "cus_77",
+    "order_id": "ord_1042",
+    "notification_type": "immediate",
+    "scheduled_time": "2026-12-01T18:40:05Z",
+    "status": "sent",
+    "content": {
+      "subject": "We've counted what's in your box (order 1042)",
+      "body": "Your box is with us, and we counted 4 VHS tapes, 1 reel of 8mm film, and 1 batch of photos.\n\nIf that doesn't match what you sent, reply to this email and we'll look into it.\n\nWe'll send an evening update on days when we finish some of your items. A quiet day just means there's nothing new to share yet."
+    }
+  },
+  "ord_2001:digest:2026-12-01": {
+    "customer_id": "cus_88",
+    "order_id": "ord_2001",
+    "notification_type": "digest",
+    "date": "2026-12-01",
+    "scheduled_time": "2026-12-02T00:00:00Z",
+    "status": "sent",
+    "content": {
+      "subject": "9 of 10 items digitized (order 2001)",
+      "body": "We've digitized 8 VHS tapes and 1 MiniDV tape.\n\nSo far, that makes 9 of 10 items."
+    }
+  },
+  "ord_2001:order_ready": {
+    "customer_id": "cus_88",
+    "order_id": "ord_2001",
+    "notification_type": "immediate",
+    "scheduled_time": "2026-12-02T15:10:00Z",
+    "status": "sent",
+    "content": {
+      "subject": "Your memories are ready to watch and share (order 2001)",
+      "body": "Your digitized memories are now in your online library.\n\nYour originals are still with us. We'll email you when they're on their way home."
+    }
+  },
+  "ord_1042:digest:2026-12-02": {
+    "customer_id": "cus_77",
+    "order_id": "ord_1042",
+    "notification_type": "digest",
+    "date": "2026-12-02",
+    "scheduled_time": "2026-12-03T00:00:00Z",
+    "status": "sent",
+    "content": {
+      "subject": "5 of 6 items digitized (order 1042)",
+      "body": "We've digitized 3 VHS tapes, 1 reel of 8mm film, and 1 batch of photos, including “Christmas 1994”, “Beach '91”, “Dad's films”, and “Shoebox, 212 prints”.\n\nSo far, that makes 5 of 6 items."
+    }
+  },
+  "ord_1042:item_needs_attention:itm_3": {
+    "customer_id": "cus_77",
+    "order_id": "ord_1042",
+    "notification_type": "immediate",
+    "item_id": "itm_3",
+    "scheduled_time": "2026-12-03T14:00:00Z",
+    "status": "sent",
+    "content": {
+      "subject": "We're repairing “Wedding” (order 1042)",
+      "body": "We found that your VHS tape “Wedding” is broken, and we're repairing it.\n\nThere's nothing you need to do. We'll email you once it's digitized."
+    }
+  },
+  "ord_1043:box_received": {
+    "customer_id": "cus_77",
+    "order_id": "ord_1043",
+    "notification_type": "immediate",
+    "scheduled_time": "2026-12-03T14:00:12Z",
+    "status": "sent",
+    "content": {
+      "subject": "Your box has arrived (order 1043)",
+      "body": "Your box of memories is here with us.\n\nNext, we'll count everything inside and email you the list."
+    }
+  },
+  "ord_2001:box_shipped_back": {
+    "customer_id": "cus_88",
+    "order_id": "ord_2001",
+    "notification_type": "immediate",
+    "scheduled_time": "2026-12-03T17:30:00Z",
+    "status": "sent",
+    "content": {
+      "subject": "Your originals are on their way home (order 2001)",
+      "body": "Your box has left us, so keep an eye out for it.\n\nYour digitized memories are in your online library whenever you want them."
+    }
+  },
+  "ord_1043:items_counted": {
+    "customer_id": "cus_77",
+    "order_id": "ord_1043",
+    "notification_type": "immediate",
+    "scheduled_time": "2026-12-03T19:20:45Z",
+    "status": "sent",
+    "content": {
+      "subject": "We've counted what's in your box (order 1043)",
+      "body": "Your box is with us, and we counted 120 VHS tapes, 12 reels of 8mm film, and 10 batches of photos.\n\nIf that doesn't match what you sent, reply to this email and we'll look into it.\n\nWe'll send an evening update on days when we finish some of your items. A quiet day just means there's nothing new to share yet."
+    }
+  },
+  "ord_1042:digest:2026-12-03": {
+    "customer_id": "cus_77",
+    "order_id": "ord_1042",
+    "notification_type": "digest",
+    "date": "2026-12-03",
+    "scheduled_time": "2026-12-04T00:00:00Z",
+    "status": "sent",
+    "content": {
+      "subject": "6 of 6 items digitized (order 1042)",
+      "body": "Good news about “Wedding”: it needed extra care, and it's now digitized.\n\nThat's everything in your box."
+    }
+  },
+  "ord_1042:order_ready": {
+    "customer_id": "cus_77",
+    "order_id": "ord_1042",
+    "notification_type": "immediate",
+    "scheduled_time": "2026-12-04T14:30:00Z",
+    "status": "sent",
+    "content": {
+      "subject": "Your memories are ready to watch and share (order 1042)",
+      "body": "Your digitized memories are now in your online library.\n\nYour originals are still with us. We'll email you when they're on their way home."
+    }
+  },
+  "ord_1043:digest:2026-12-04": {
+    "customer_id": "cus_77",
+    "order_id": "ord_1043",
+    "notification_type": "digest",
+    "date": "2026-12-04",
+    "scheduled_time": "2026-12-05T00:00:00Z",
+    "status": "sent",
+    "content": {
+      "subject": "40 of 142 items digitized (order 1043)",
+      "body": "We've digitized 35 VHS tapes, 4 batches of photos, and 1 reel of 8mm film.\n\nSo far, that makes 40 of 142 items."
+    }
+  },
+  "ord_1043:item_needs_attention:itm_88": {
+    "customer_id": "cus_77",
+    "order_id": "ord_1043",
+    "notification_type": "immediate",
+    "item_id": "itm_88",
+    "scheduled_time": "2026-12-05T14:00:00Z",
+    "status": "sent",
+    "content": {
+      "subject": "We can't play one of your VHS tapes (order 1043)",
+      "body": "We're sorry to share this: we found mold on one of your VHS tapes, and we can't play it.\n\nIf you have questions about it, reply to this email."
+    }
+  },
+  "ord_1042:box_shipped_back": {
+    "customer_id": "cus_77",
+    "order_id": "ord_1042",
+    "notification_type": "immediate",
+    "scheduled_time": "2026-12-05T16:00:00Z",
+    "status": "sent",
+    "content": {
+      "subject": "Your originals are on their way home (order 1042)",
+      "body": "Your box has left us, so keep an eye out for it.\n\nYour digitized memories are in your online library whenever you want them."
+    }
+  },
+  "ord_1043:digest:2026-12-05": {
+    "customer_id": "cus_77",
+    "order_id": "ord_1043",
+    "notification_type": "digest",
+    "date": "2026-12-05",
+    "scheduled_time": "2026-12-06T00:00:00Z",
+    "status": "sent",
+    "content": {
+      "subject": "78 of 142 items digitized (order 1043)",
+      "body": "We've digitized 30 VHS tapes, 3 batches of photos, and 5 reels of 8mm film since your last update.\n\nSo far, that makes 78 of 142 items."
+    }
+  },
+  "ord_1043:digest:2026-12-06": {
+    "customer_id": "cus_77",
+    "order_id": "ord_1043",
+    "notification_type": "digest",
+    "date": "2026-12-06",
+    "scheduled_time": "2026-12-07T00:00:00Z",
+    "status": "sent",
+    "content": {
+      "subject": "96 of 142 items digitized (order 1043)",
+      "body": "We've digitized 15 VHS tapes, 2 reels of 8mm film, and 1 batch of photos since your last update.\n\nSo far, that makes 96 of 142 items."
+    }
+  }
+}
