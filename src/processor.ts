@@ -1,4 +1,5 @@
 import { advanceClock, digestDateFor, digestSendTime, immediateSendTime } from "./clock.ts";
+import { findInconsistency } from "./consistency.ts";
 import { digestContent, immediateContent } from "./emails.ts";
 import {
   STAGES,
@@ -68,52 +69,6 @@ function processEvent(state: State, event: OrderEvent): string | null {
 }
 
 /**
- * Compares an event with what we already know about its order. Returns what
- * doesn't add up, or null if it's fine.
- *
- * Example: a 5th VHS tape when we counted 4 -> "more VHS items than were counted"
- */
-function findInconsistency(order: Order | undefined, event: OrderEvent): string | null {
-  if (!order) return null;
-  if (event.customer_id !== order.customer_id) return "customer_id does not match the order";
-
-  const countsKnown = Object.keys(order.itemsCounted).length > 0;
-
-  switch (event.type) {
-    case "items_counted": {
-      if (countsKnown) return "order was already counted";
-      const formats = Object.values(knownItems(order)).map((item) => item.format);
-      const tooMany = formats.find(
-        (f) => formats.filter((other) => other === f).length > (event.data.counts[f] ?? 0),
-      );
-      return tooMany ? `more ${tooMany} items than were counted` : null;
-    }
-
-    case "item_digitized":
-    case "item_needs_attention": {
-      const { item_id, format } = event.data;
-      if (event.type === "item_digitized" && order.itemsDigitized[item_id]) {
-        return "item was already digitized";
-      }
-      if (event.type === "item_needs_attention" && order.itemsNeedAttention[item_id]) {
-        return "item already has a problem recorded";
-      }
-      if (!countsKnown) return null;
-
-      const others = Object.entries(knownItems(order)).filter(
-        ([id, item]) => id !== item_id && item.format === format,
-      );
-      return others.length + 1 > (order.itemsCounted[format] ?? 0)
-        ? `more ${format} items than were counted`
-        : null;
-    }
-
-    default:
-      return null;
-  }
-}
-
-/**
  * Handles the five events that move an order forward. Only a later stage than
  * the one we have is news; an earlier one is late and gets no email.
  *
@@ -132,7 +87,7 @@ function recordStage(
   order.order_stage = stage;
 
   if (event.type === "order_quality_checked") order.qualityCheckPending = true;
-  else queueImmediate(state, event);
+  else queueImmediate(state, order, event);
 }
 
 /**
@@ -170,7 +125,7 @@ function recordNeedsAttention(state: State, order: Order, event: ItemNeedsAttent
     ...event.data,
     status: digitized ? "Resolved" : "Pending",
   };
-  if (!digitized && !isReady(order)) queueImmediate(state, event);
+  if (!digitized && !isReady(order)) queueImmediate(state, order, event);
 }
 
 /**
@@ -179,7 +134,7 @@ function recordNeedsAttention(state: State, order: Order, event: ItemNeedsAttent
  *
  * Example: order_ready at 9:30am ET -> scheduled for 9:30am ET
  */
-function queueImmediate(state: State, event: OrderEvent): void {
+function queueImmediate(state: State, order: Order, event: OrderEvent): void {
   const itemId = event.type === "item_needs_attention" ? event.data.item_id : undefined;
   state.emails_generated[immediateEmailId(event.order_id, event.type, itemId)] = {
     customer_id: event.customer_id,
@@ -188,7 +143,7 @@ function queueImmediate(state: State, event: OrderEvent): void {
     ...(itemId !== undefined && { item_id: itemId }),
     scheduled_time: immediateSendTime(state.current_time!),
     status: "queued",
-    content: immediateContent(event),
+    content: immediateContent(event, order),
   };
   markSent(state);
 }
@@ -276,16 +231,6 @@ function newOrder(customerId: string): Order {
     pendingDigest: [],
     qualityCheckPending: false,
   };
-}
-
-/**
- * Returns every item we've heard about in an order, by item_id. An item that
- * was both broken and later digitized appears once.
- *
- * Example: itm_3 broken then digitized, itm_4 digitized -> { itm_3, itm_4 }
- */
-function knownItems(order: Order): Record<string, { format: string }> {
-  return { ...order.itemsNeedAttention, ...order.itemsDigitized };
 }
 
 /**
