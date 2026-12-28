@@ -79,7 +79,7 @@ describe("digests", () => {
     expect(state.emails_generated["ord_1:digest:2026-12-02"]).toMatchObject({
       scheduled_time: "2026-12-03T00:00:00Z",
       status: "sent",
-      content: "[ord_1] 2 new, 2 so far",
+      content: { subject: "2 items digitized (order 1)" },
     });
   });
 
@@ -89,8 +89,10 @@ describe("digests", () => {
       event("item_digitized", "2026-12-03T15:00:00Z", item("b")), // closes Dec 2
       event("item_digitized", "16:00", item("c")), // happened Dec 2, arrives Dec 3
     ]);
-    expect(state.emails_generated["ord_1:digest:2026-12-02"]!.content).toContain("1 new");
-    expect(state.emails_generated["ord_1:digest:2026-12-03"]!.content).toContain("2 new, 3 so far");
+    expect(state.emails_generated["ord_1:digest:2026-12-02"]!.content.body).toContain("1 VHS tape.");
+    expect(state.emails_generated["ord_1:digest:2026-12-03"]!.content.body).toBe(
+      "We've digitized 2 VHS tapes since your last update.\n\nSo far, that makes 3 items.",
+    );
   });
 
   it("reports a quality check if the order isn't ready by 7pm", () => {

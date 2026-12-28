@@ -74,6 +74,8 @@ export type Order = {
   qualityCheckPending: boolean;
 };
 
+export type EmailContent = { subject: string; body: string };
+
 export type Email = {
   customer_id: string;
   order_id: string;
@@ -82,7 +84,7 @@ export type Email = {
   date?: string; // digests only: the Eastern date it goes out
   scheduled_time: string; // UTC
   status: "queued" | "sent";
-  content: string;
+  content: EmailContent;
 };
 
 export type State = {
