@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
-import type { OrderEvent, ReviewEntry } from "./types.ts";
-import { validateEvent } from "./validate.ts";
+import { processFeed } from "./processor.ts";
 
 const path = process.argv[2];
 if (!path) {
@@ -14,13 +13,10 @@ if (!Array.isArray(rawEvents)) {
   process.exit(1);
 }
 
-const events: OrderEvent[] = [];
-const review: ReviewEntry[] = [];
-for (const raw of rawEvents) {
-  const result = validateEvent(raw);
-  if (result.ok) events.push(result.event);
-  else review.push({ reason: result.reason, event: raw });
-}
+const { state, review } = processFeed(rawEvents);
 
-// TODO (steps 4-6): process the events and write the output files.
-console.log(`${events.length} valid events, ${review.length} for review`);
+// TODO (step 6): write these to output/ instead of printing them.
+for (const email of Object.values(state.emails_generated)) {
+  console.log(`${email.scheduled_time}  ${email.notification_type.padEnd(9)}  ${email.content}`);
+}
+console.log(`${Object.keys(state.emails_generated).length} emails, ${review.length} for review`);

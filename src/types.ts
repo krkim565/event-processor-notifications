@@ -70,6 +70,8 @@ export type Order = {
   itemsNeedAttention: Record<string, PendingItem>; // item_id -> item
   /** item_ids digitized but not yet included in a digest. */
   pendingDigest: string[];
+  /** The quality check passed, but no digest has said so yet. */
+  qualityCheckPending: boolean;
 };
 
 export type Email = {
