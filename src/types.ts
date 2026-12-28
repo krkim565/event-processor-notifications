@@ -21,13 +21,33 @@ export const STAGES = {
 export type StageEventType = keyof typeof STAGES;
 export type OrderStage = (typeof STAGES)[StageEventType];
 
-export type OrderEvent = EventBase &
-  (
-    | { type: Exclude<StageEventType, "items_counted">; data: Record<string, unknown> }
-    | { type: "items_counted"; data: { counts: Record<string, number> } }
-    | { type: "item_digitized"; data: ItemData }
-    | { type: "item_needs_attention"; data: ItemData & { reason: string } }
-  );
+/** Stage events that carry no extra details: data is normally just {}. */
+export type BasicStageEvent = EventBase & {
+  type: "box_received" | "order_quality_checked" | "order_ready" | "box_shipped_back";
+  data: Record<string, unknown>;
+};
+
+export type ItemsCountedEvent = EventBase & {
+  type: "items_counted";
+  data: { counts: Record<string, number> }; // e.g. { VHS: 4, photos: 1 }
+};
+
+export type ItemDigitizedEvent = EventBase & {
+  type: "item_digitized";
+  data: ItemData;
+};
+
+export type ItemNeedsAttentionEvent = EventBase & {
+  type: "item_needs_attention";
+  data: ItemData & { reason: string }; // e.g. "tape_broken_repairing"
+};
+
+/** Any event in the feed. Checking `type` tells TypeScript what `data` holds. */
+export type OrderEvent =
+  | BasicStageEvent
+  | ItemsCountedEvent
+  | ItemDigitizedEvent
+  | ItemNeedsAttentionEvent;
 
 /** An event we ignored, kept for someone to look at. */
 export type ReviewEntry = { reason: string; event: unknown };
