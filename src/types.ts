@@ -1,0 +1,72 @@
+// ---------- Incoming events ----------
+
+type EventBase = {
+  event_id: string;
+  order_id: string;
+  customer_id: string;
+  occurred_at: string; // UTC, e.g. "2026-12-02T14:10:00Z"
+};
+
+export type ItemData = { item_id: string; format: string; label: string };
+
+/** The five events that move an order forward, in order. */
+export const STAGES = {
+  box_received: 1,
+  items_counted: 2,
+  order_quality_checked: 3,
+  order_ready: 4,
+  box_shipped_back: 5,
+} as const;
+
+export type StageEventType = keyof typeof STAGES;
+export type OrderStage = (typeof STAGES)[StageEventType];
+
+export type OrderEvent = EventBase &
+  (
+    | { type: Exclude<StageEventType, "items_counted">; data: Record<string, unknown> }
+    | { type: "items_counted"; data: { counts: Record<string, number> } }
+    | { type: "item_digitized"; data: ItemData }
+    | { type: "item_needs_attention"; data: ItemData & { reason: string } }
+  );
+
+/** An event we ignored, kept for someone to look at. */
+export type ReviewEntry = { reason: string; event: unknown };
+
+// ---------- What we store ----------
+
+export type Item = { format: string; label: string };
+
+export type PendingItem = ItemData & {
+  reason: string;
+  status: "Pending" | "Resolved";
+};
+
+export type Order = {
+  customer_id: string;
+  /** null until a stage event arrives (an item event can arrive first). */
+  order_stage: OrderStage | null;
+  itemsCounted: Record<string, number>; // format -> count
+  itemsDigitized: Record<string, Item>; // item_id -> item
+  itemsNeedAttention: Record<string, PendingItem>; // item_id -> item
+  /** item_ids digitized but not yet included in a digest. */
+  pendingDigest: string[];
+};
+
+export type Email = {
+  customer_id: string;
+  order_id: string;
+  notification_type: "immediate" | "digest";
+  item_id?: string;
+  date?: string; // digests only: the Eastern date it goes out
+  scheduled_time: string; // UTC
+  status: "queued" | "sent";
+  content: string;
+};
+
+export type State = {
+  seen_events: Set<string>;
+  orders: Record<string, Order>;
+  /** Latest occurred_at seen so far; null before the first event. */
+  current_time: string | null;
+  emails_generated: Record<string, Email>; // email_id -> email
+};
