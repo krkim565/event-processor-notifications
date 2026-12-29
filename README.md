@@ -20,6 +20,7 @@ Where to look: `src/processor.ts` decides what gets sent, `src/clock.ts` has the
 
 # What I cut
 - **Actually sending emails.** "Sent" means the simulated clock passed the scheduled time.
+- **HTML emails.** Each email is a plain-text subject and body, with no design or link to the online library. An HTML version would also need to escape the labels families write on their tapes, so they can't break the page.
 - **Saving state between runs.** Each run starts from scratch.
 - **Customer time zones.** The events don't include one, so everyone is on Eastern time. 9am ET is 6am Pacific.
 - **Waiting an hour before a problem email**, in case the problem gets fixed. The one repair in this data took about 16 hours, so it wouldn't have helped here.
