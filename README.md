@@ -25,9 +25,14 @@ Where to look: `src/processor.ts` decides what gets sent, `src/clock.ts` has the
 - **Waiting an hour before a problem email**, in case the problem gets fixed. The one repair in this data took about 16 hours, so it wouldn't have helped here.
 - **Letting customers choose a later digest time.**
 - **A second problem email for the same item.** It goes to review instead, so a person has to follow up with the family.
+- **More tests.** I ran out of time here. There are 54, covering each rule and the full `events.json` run. Next I would test:
+  - the same events arriving in many different orders, to check that families never get outdated news
+  - several emails for one order held overnight, which would all go out together at 9am ET
+  - the command itself, such as a missing or broken input file
+  - a much larger feed, so the slowdown described below gets caught automatically
 
 # What breaks first at 100 times the volume
-I ran the processor on a feed 100 times the size (13,400 events).
+Opus ran the processor on a feed 100 times the size (13,400 events).
 1. **Speed.** It took about 3.6 seconds, and 300 times the size took about 37. The code rechecks every email ever created each time the clock moves. The fix is to track only the emails still waiting to go out.
 2. **State.** Memory was fine (about 31 MB), but everything is lost if the program stops. We would need an actual database to store our state, which would also let several workers share the load without sending an email twice.
 3. **The clock.** Time only moves when an event arrives, so a live system would need a real scheduler to send the 7pm digests on quiet days.
@@ -36,6 +41,7 @@ I ran the processor on a feed 100 times the size (13,400 events).
 First and foremost I wrote a Gameplan.md to give AI the methodology I had in mind to solve this problem and told it to write a plan first. It was able to ask me any questions it had before building the plan. Then I went step by step for 2 hours. At each step I took time to validate that:
 - A. it didn't veer away from my spec
 - B. the code was not unnecessarily complicated
+- C. it didn't miss any logic that I included in my Gameplan.md
 
 The plan predicted 17 emails before any code was written, and a test checks that `events.json` produces exactly those 17.
 
@@ -46,6 +52,8 @@ Excerpt, from after the main logic was written:
 > **AI:** Yes. The file is 310 lines, but only 186 are code [...] **What I'd do: move the "does this add up?" checks into their own file.** [...] This makes the file shorter but not the project, because the code only moves. To reduce the total, we'd have to drop something [...]
 >
 > **Me:** Yeah just move `findInconsistency` and `knownItems`.
+
+Two more excerpts are in [Excerpts.md](Excerpts.md): my first prompt with the gameplan, and asking for a clearer type in `types.ts`.
 
 # One idea of my own for making the wait easier on a family
 Show the same updates in the existing app, so a family can check on their order whenever they start to worry instead of waiting for our next email. If an item needs attention, they could also choose what to do about it right there.
